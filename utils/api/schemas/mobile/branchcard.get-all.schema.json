@@ -1,0 +1,31 @@
+{
+  "$ref": "baseResponse",
+  "properties": {
+    "value": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "branchId": { "type": "integer" },
+          "mainImage": { "type": "string" },
+          "images": { "type": "array", "items": { "type": "string" } },
+          "phone": { "type": "string" },
+          "webSite": { "type": "string" },
+          "menuLink": { "type": "string" },
+          "name": { "type": "string" },
+          "about": { "type": "string" },
+          "address": { "type": "string" },
+          "isVisible": { "type": "boolean" },
+          "isReservable": { "type": "boolean" },
+          "orderNum": { "type": "integer" },
+          "latitude": { "type": "number" },
+          "longitude": { "type": "number" },
+          "createdDate": { "type": "string" }
+        },
+        "required": ["id", "mainImage", "phone", "name", "about", "address", "isVisible", "isReservable", "orderNum", "latitude", "longitude", "createdDate"]
+      }
+    }
+  },
+  "required": ["value", "status", "isSuccess"]
+}

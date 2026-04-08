@@ -1,0 +1,20 @@
+{
+  "$id": "baseResponse",
+  "type": "object",
+  "properties": {
+    "status": {
+      "type": "integer",
+      "enum": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    "isSuccess": { "type": "boolean",  "const": true  },
+    "successMessage": { "type": "string" },
+    "correlationId": { "type": "string" },
+    "errors": { 
+      "type": "array",
+      "items": { "type": "string" } 
+    },
+    "validationErrors": { "$ref": "validationErrors" },
+    "pagedInfo": { "$ref": "pagedInfo" }
+  },
+  "required": ["status", "isSuccess"]
+}

@@ -1,0 +1,18 @@
+{
+  "$id": "branchCardTranslations",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "integer" },
+      "branchCardId": { "type": "integer" },
+      "languageId": { "type": "integer" },
+      "name": { "type": "string" },
+      "about": { "type": "string" },
+      "address": { "type": "string" },
+      "term": { "type": "string" }
+    },
+    "required": ["id", "branchCardId", "languageId", "name"]
+  }
+}
+

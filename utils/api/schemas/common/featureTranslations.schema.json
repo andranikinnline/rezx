@@ -1,0 +1,14 @@
+{
+  "$id": "featureTranslations",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "integer" },
+      "featureId": { "type": "integer" },
+      "languageId": { "type": "integer" },
+      "name": { "type": "string" }
+    },
+    "required": ["id", "featureId", "languageId", "name"]
+  }
+}

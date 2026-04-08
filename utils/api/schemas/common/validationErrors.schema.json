@@ -1,0 +1,17 @@
+{
+  "$id": "validationErrors",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "identifier": { "type": "string" },
+      "errorMessage": { "type": "string" },
+      "errorCode": { "type": "string" },
+      "severity": {
+        "type": "integer",
+        "enum": [0, 1, 2]
+      }
+    },
+    "required": ["identifier", "errorMessage", "errorCode", "severity"]
+  }
+}

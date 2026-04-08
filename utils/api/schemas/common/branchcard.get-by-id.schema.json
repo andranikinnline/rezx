@@ -1,0 +1,43 @@
+{
+  "$ref": "baseResponse",
+  "properties": {
+    "value": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "integer" },
+        "branchId": { "type": "integer" },
+        "mainImage": { "type": "string" },
+        "phone": { "type": "string" },
+        "webSite": { "type": "string" },
+        "menuLink": { "type": "string" },
+        "isVisible": { "type": "boolean" },
+        "isReservable": { "type": "boolean" },
+        "orderNum": { "type": "integer" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "branch": {
+          "type": "object",
+          "properties": {
+            "reservationDefDuration": { "type": "integer" }
+          },
+          "required": ["reservationDefDuration"]
+        },
+        "features": { "$ref": "branchCardFeatures" },
+        "tagCategories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "integer" },
+              "name": { "type": "string" }
+            },
+            "required": ["id", "name"]
+          }
+        },
+        "translations": { "$ref": "branchCardTranslations" }
+      },
+      "required": ["id", "isVisible", "isReservable", "orderNum", "latitude", "longitude", "features", "tagCategories", "translations"]
+    }
+  },
+  "required": ["value", "status", "isSuccess"]
+}

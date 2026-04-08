@@ -1,0 +1,29 @@
+{
+  "$id": "branchCardFeatures",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "id": { "type": "integer" },
+      "branchCardId": { "type": "integer" },
+      "featureId": { "type": "integer" },
+      "isActive": { "type": "boolean" },
+      "createdDate": { "type": "string" },
+      "modifyDate": { "type": "string" },
+      "feature": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "type": {
+            "type": "integer",
+            "enum": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+          },
+          "isActive": { "type": "boolean" },
+          "translations": { "$ref": "featureTranslations" }
+        },
+        "required": ["id", "type", "isActive", "translations"]
+      }
+    },
+    "required": ["id", "branchCardId", "featureId", "isActive", "feature"]
+  }
+}

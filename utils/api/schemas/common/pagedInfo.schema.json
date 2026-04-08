@@ -1,0 +1,11 @@
+{
+  "$id": "pagedInfo",
+  "type": "object",
+  "properties": {
+    "pageNumber": { "type": "integer" },
+    "pageSize": { "type": "integer" },
+    "totalPages": { "type": "integer" },
+    "totalRecords": { "type": "integer" }
+  },
+  "required": ["pageNumber", "pageSize", "totalPages", "totalRecords"]
+}
