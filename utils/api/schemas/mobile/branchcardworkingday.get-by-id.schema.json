@@ -1,0 +1,39 @@
+{
+    "$ref": "baseResponse",
+    "properties" : {
+        "value":{
+            "type" : "object",
+            "properties": {
+                "branchCardId": {"type" : "integer"},
+                "weekDays": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "isActive": {"type" : "boolean"},
+                            "weekdayId": {"type" : "integer"},
+                            "fromHour": {"type" : "string"},
+                            "toHour": {"type" : "string"}
+                        },
+                        "required": ["isActive", "weekdayId", "fromHour", "toHour"]
+                    }
+                },
+                "exceptions": {
+                    "type": "array",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "isActive": { "type": "boolean" },
+                            "fromDate": { "type": "string" },
+                            "toDate": { "type": "string" },
+                            "fromHour": { "type": "string" },
+                            "toHour": { "type": "string" },
+                            "id": { "type": "integer" }
+                        }
+                    }
+                }
+            },
+            "required": ["branchCardId", "weekDays"]
+        }
+    }
+}
