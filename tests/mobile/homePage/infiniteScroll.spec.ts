@@ -1,30 +1,23 @@
-import { test, expect } from '@playwright/test';
-import { RestaurantsPage } from '../../../pages/mobile/RestaurantsPage';
-import { ModalComponent } from '../../../pages/mobile/components/ModalComponent';
+import {test, expect} from '../../../fixtures/ui.fixtures' ;
 
+test.describe('Restaurants - Infinite Scroll @mobile', () => {
 
-test.describe('Restaurants - Infinite Scroll', () => {
-    let restaurantsPage: RestaurantsPage;
-    let modal: ModalComponent;
-
-    test.beforeEach(async ({ page }) => {
-        restaurantsPage = new RestaurantsPage(page);
-        modal = new ModalComponent(page);
+    test.beforeEach(async ({ modal, restaurantsPage}) => {
         await restaurantsPage.goto();
-        await modal.close();
+        await modal.closeIfVisible();
         await restaurantsPage.waitForCards();
     });
 
-    test('should load 18 cards initially', async ({ page }) => {
+    test('should load 18 cards initially', async ({ restaurantsPage }) => {
         const count = await restaurantsPage.getRestaurantCount();
         expect(count).toBe(18);
     });
 
-    test('should load more cards after scroll', async ({ page }) => {
+    test('should load more cards after scroll', async ({ page, restaurantsPage, modal }) => {
         const initialCount = await restaurantsPage.getRestaurantCount();
-
+        await modal.closeIfVisible();
         await restaurantsPage.restaurantCards.last().scrollIntoViewIfNeeded();
-
+    
         await page.waitForFunction(
             (count) => document.querySelectorAll('div.restaurant_card_mobile_2').length > count,
             initialCount,
