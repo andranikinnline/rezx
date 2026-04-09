@@ -21,7 +21,15 @@ export class ModalComponent {
     }
 
     async close() {
+        await this.closeModalButton.waitFor({ state: 'visible' });
         await this.closeModalButton.click();
         await this.downloadModal.waitFor({state: 'hidden'});
+    }
+
+    async closeIfVisible() {
+        const visible = await this.isVisible();
+        if (visible) {
+            await this.close();
+        }
     }
 }

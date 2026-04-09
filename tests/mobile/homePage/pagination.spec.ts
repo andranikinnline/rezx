@@ -1,27 +1,21 @@
-import { test, expect } from '@playwright/test';
-import { RestaurantsPage } from '../../../pages/mobile/RestaurantsPage';
-import { ModalComponent } from '../../../pages/mobile/components/ModalComponent';
+import {test, expect} from '../../../fixtures/ui.fixtures' ;
 
 test.describe('Restaurants - Pagination', () => {
-  let restaurantsPage: RestaurantsPage;
-  let modal: ModalComponent;
 
-  test.beforeEach(async ({ page }) => {
-    restaurantsPage = new RestaurantsPage(page);
-    modal = new ModalComponent(page);
+  test.beforeEach(async ({ restaurantsPage, modal  }) => {
     await restaurantsPage.goto();
     await modal.close();
     await restaurantsPage.waitForCards();
   });
 
-  test('should load cards on first page', async () => {
+  test('should load cards on first page', async ({restaurantsPage}) => {
     const count = await restaurantsPage.getRestaurantCount();
     expect(count).toBe(18);
   });
 
-  test('should load new cards after clicking next page', async () => {
+  test('should load new cards after clicking next page', async ({restaurantsPage, modal}) => {
     const firstCardBefore = await restaurantsPage.getRestaurantName(0);
-    
+    await modal.closeIfVisible();
     await restaurantsPage.clickNextPage();
     await restaurantsPage.waitForCards();
 
@@ -29,9 +23,9 @@ test.describe('Restaurants - Pagination', () => {
     expect(firstCardAfter).not.toBe(firstCardBefore);
   });
 
-  test('should return to first page after clicking prev', async () => {
+  test('should return to first page after clicking prev', async ({restaurantsPage, modal}) => {
     const firstCardBefore = await restaurantsPage.getRestaurantName(0);
-
+    await modal.closeIfVisible();
     await restaurantsPage.clickNextPage();
     await restaurantsPage.waitForCards();
     await restaurantsPage.clickPrevPage();
